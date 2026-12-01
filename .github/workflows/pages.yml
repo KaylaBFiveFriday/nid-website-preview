@@ -159,6 +159,7 @@ jobs:
           				<div class="elementor-element elementor-element-7f47a2d animated-fast  elementor-widget elementor-widget-keydesign-contact-form7" data-id="7f47a2d" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;,&quot;_animation_delay&quot;:300}" data-widget_type="keydesign-contact-form7.default">
           				<div class="elementor-widget-container">
           					<div class="kd-widget-container"><div class="kd-cf7">
+          <div class="wpcf7"><form onsubmit="return false">
           <div class="keydesign-label">
           	<p><label for="your-name-input">Name</label><span class="wpcf7-form-control-wrap" data-name="your-name"><input size="40" maxlength="400" class="wpcf7-form-control wpcf7-text wpcf7-validates-as-required" id="your-name-input" aria-required="true" aria-invalid="false" value="" type="text" name="your-name"></span>
           	</p>
@@ -171,8 +172,9 @@ jobs:
           	<p><label for="your-message-textarea">Message</label><span class="wpcf7-form-control-wrap" data-name="your-message"><textarea cols="40" rows="10" maxlength="2000" class="wpcf7-form-control wpcf7-textarea" id="your-message-textarea" aria-invalid="false" name="your-message"></textarea></span>
           	</p>
           </div>
-          <p><input class="wpcf7-form-control wpcf7-submit has-spinner" type="button" disabled value="Send message">
+          <p><input class="wpcf7-form-control wpcf7-submit has-spinner" type="submit" disabled value="Send message"><span class="wpcf7-spinner"></span>
           </p>
+          </form></div>
           </div></div>				</div>
           				</div>
           				</div>
@@ -211,10 +213,10 @@ jobs:
 
           def preview_newsletter(match):
               fields = re.sub(r'<fieldset\b[^>]*class="hidden-fields-container"[^>]*>.*?</fieldset>', '', match[1], flags=re.S)
-              fields, buttons = re.subn(r'(<input\b[^>]*\s)type="submit"', r'\1type="button" disabled', fields)
+              fields, buttons = re.subn(r'(<input\b[^>]*\s)type="submit"', r'\1type="submit" disabled', fields)
               if buttons != 1:
                   raise SystemExit('Missing newsletter submit button')
-              return '<div class="nid-preview-newsletter">' + fields + '</div>'
+              return '<form class="nid-preview-newsletter" onsubmit="return false">' + fields + '</form>'
 
           html, count = re.subn(r'<form\b(?=[^>]*wpcf7-f17128-p12-o1)[^>]*>(.*?)</form>',
                                 preview_newsletter, html, count=1, flags=re.S)
@@ -226,7 +228,7 @@ jobs:
           .nid-preview-video iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
           .nid-preview-video a { text-decoration: underline; }
           #home-contact input[disabled], .nid-preview-newsletter input[disabled] {
-            background: #d1d5db; border-color: #d1d5db; color: #374151; cursor: not-allowed;
+            background-color: #b0b0b0 !important; border-color: #b0b0b0 !important; cursor: not-allowed;
           }
           .nid-preview-newsletter p:has(#your-email-input) {
             display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
