@@ -62,6 +62,23 @@ jobs:
             .elementor-element-be60b5c .inline-form p > [type=submit] { align-self: center; }
           }
           </style>'''
+          carousel = '''<script>
+          window.addEventListener('load', function () {
+            const hero = document.querySelector('.elementor-element-2848f8f0 .elementor-image-carousel-wrapper');
+            if (!hero || hero.swiper || typeof window.Swiper !== 'function') return;
+
+            new window.Swiper(hero, {
+              slidesPerView: 1,
+              effect: 'fade',
+              fadeEffect: { crossFade: true },
+              speed: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 500,
+              loop: true,
+              pagination: { el: hero.querySelector('.swiper-pagination'), clickable: true },
+              a11y: { enabled: true }
+            });
+          });
+          </script>'''
+          html = html.replace('</body>', carousel + '</body>', 1)
           home.write_text(html.replace('</head>', styles + '</head>', 1), encoding='utf-8')
 
           about = Path('site/about/index.html')
