@@ -38,6 +38,143 @@ jobs:
               echo "::warning::Could not restore Elementor widget: $widget"
             fi
           done
+          cat > /tmp/nid-home-contact.html <<'NID_CONTACT'
+          <style>
+          .elementor-12 .elementor-element.elementor-element-6c4a499c{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--align-items:center;--gap:0px 0px;--row-gap:0px;--column-gap:0px;--padding-top:110px;--padding-bottom:110px;--padding-left:0px;--padding-right:0px;}
+          .elementor-12 .elementor-element.elementor-element-26aba302{--display:flex;--flex-direction:row;--container-widget-width:calc( ( 1 - var( --container-widget-flex-grow ) ) * 100% );--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--justify-content:space-between;--align-items:center;}
+          .elementor-12 .elementor-element.elementor-element-7644b0af{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--gap:50px 50px;--row-gap:50px;--column-gap:50px;}
+          .elementor-12 .elementor-element.elementor-element-58ab860a .kd-heading{text-align:start;}
+          .elementor-12 .elementor-element.elementor-element-58ab860a .kd-heading__desc{max-width:450px;}
+          .elementor-12 .elementor-element.elementor-element-58ab860a .kd-heading__title .kd-heading-highlight{color:var( --e-global-color-primary );padding:0px 0px 0px 0px;border-radius:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-339160ce{--display:flex;--flex-direction:row;--container-widget-width:initial;--container-widget-height:100%;--container-widget-flex-grow:1;--container-widget-align-self:stretch;--flex-wrap-mobile:wrap;--gap:40px 40px;--row-gap:40px;--column-gap:40px;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}
+          .elementor-12 .elementor-element.elementor-element-6ec660e4{--display:flex;--gap:30px 30px;--row-gap:30px;--column-gap:30px;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}
+          .elementor-12 .elementor-element.elementor-element-12a0341b .kd-heading__title .kd-heading-highlight{background-color:transparent;background-image:linear-gradient(180deg, #00000000 67%, var( --e-global-color-primary ) 0%);padding:0px 0px 0px 0px;border-radius:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-12a0341b .kd-heading{text-align:start;}
+          .elementor-12 .elementor-element.elementor-element-12a0341b .kd-heading__title{margin:0px 0px 3px 0px;}
+          .elementor-12 .elementor-element.elementor-element-12a0341b .kd-heading .kd-heading__desc{margin:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-12a0341b .kd-heading__desc{max-width:500px;}
+          .elementor-12 .elementor-element.elementor-element-6af4a53d .kd-heading__title .kd-heading-highlight{background-color:transparent;background-image:linear-gradient(180deg, #00000000 67%, var( --e-global-color-primary ) 0%);padding:0px 0px 0px 0px;border-radius:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-6af4a53d .kd-heading{text-align:start;}
+          .elementor-12 .elementor-element.elementor-element-6af4a53d .kd-heading__title{margin:0px 0px 3px 0px;}
+          .elementor-12 .elementor-element.elementor-element-6af4a53d .kd-heading .kd-heading__desc{margin:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-6af4a53d .kd-heading__desc{max-width:500px;}
+          .elementor-12 .elementor-element.elementor-element-1edea99f .kd-heading__title .kd-heading-highlight{background-color:transparent;background-image:linear-gradient(180deg, #00000000 67%, var( --e-global-color-primary ) 0%);padding:0px 0px 0px 0px;border-radius:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-1edea99f .kd-heading{text-align:start;}
+          .elementor-12 .elementor-element.elementor-element-1edea99f .kd-heading__title{margin:0px 0px 3px 0px;}
+          .elementor-12 .elementor-element.elementor-element-1edea99f .kd-heading .kd-heading__desc{margin:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-1edea99f .kd-heading__desc{max-width:500px;}
+          .elementor-12 .elementor-element.elementor-element-6a025b0b{--display:flex;--gap:30px 30px;--row-gap:30px;--column-gap:30px;--padding-top:0px;--padding-bottom:0px;--padding-left:0px;--padding-right:0px;}
+          .elementor-12 .elementor-element.elementor-element-42f284e5 .kd-heading__title .kd-heading-highlight{background-color:transparent;background-image:linear-gradient(180deg, #00000000 67%, var( --e-global-color-primary ) 0%);padding:0px 0px 0px 0px;border-radius:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-42f284e5 .kd-heading{text-align:start;}
+          .elementor-12 .elementor-element.elementor-element-42f284e5 .kd-heading__title{margin:0px 0px 3px 0px;}
+          .elementor-12 .elementor-element.elementor-element-42f284e5 .kd-heading .kd-heading__desc{margin:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-42f284e5 .kd-heading__desc{max-width:500px;}
+          .elementor-12 .elementor-element.elementor-element-7acb19ea .kd-heading__title .kd-heading-highlight{background-color:transparent;background-image:linear-gradient(180deg, #00000000 67%, var( --e-global-color-primary ) 0%);padding:0px 0px 0px 0px;border-radius:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-7acb19ea .kd-heading{text-align:start;}
+          .elementor-12 .elementor-element.elementor-element-7acb19ea .kd-heading__title{margin:0px 0px 3px 0px;}
+          .elementor-12 .elementor-element.elementor-element-7acb19ea .kd-heading .kd-heading__desc{margin:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-7acb19ea .kd-heading__desc{max-width:500px;}
+          .elementor-12 .elementor-element.elementor-element-3610bfd3 .kd-heading__title .kd-heading-highlight{background-color:transparent;background-image:linear-gradient(180deg, #00000000 67%, var( --e-global-color-primary ) 0%);padding:0px 0px 0px 0px;border-radius:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-3610bfd3 .kd-heading{text-align:start;}
+          .elementor-12 .elementor-element.elementor-element-3610bfd3 .kd-heading__title{margin:0px 0px 3px 0px;}
+          .elementor-12 .elementor-element.elementor-element-3610bfd3 .kd-heading .kd-heading__desc{margin:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-3610bfd3 .kd-heading__desc{max-width:500px;}
+          .elementor-12 .elementor-element.elementor-element-8ec54f2{--display:flex;--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--overlay-opacity:0.5;border-style:none;--border-style:none;box-shadow:0px 10px 40px 0px rgba(126.99999999999997, 138, 163.99999999999997, 0.3);--margin-top:0px;--margin-bottom:0px;--margin-left:10px;--margin-right:10px;--padding-top:40px;--padding-bottom:40px;--padding-left:40px;--padding-right:40px;--z-index:10;--border-radius:var(--global-border-radius);}
+          .elementor-12 .elementor-element.elementor-element-8ec54f2:not(.elementor-motion-effects-element-type-background), .elementor-12 .elementor-element.elementor-element-8ec54f2 > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-color:#FFFFFF;}
+          .elementor-12 .elementor-element.elementor-element-8ec54f2::before, .elementor-12 .elementor-element.elementor-element-8ec54f2 > .elementor-background-video-container::before, .elementor-12 .elementor-element.elementor-element-8ec54f2 > .e-con-inner > .elementor-background-video-container::before, .elementor-12 .elementor-element.elementor-element-8ec54f2 > .elementor-background-slideshow::before, .elementor-12 .elementor-element.elementor-element-8ec54f2 > .e-con-inner > .elementor-background-slideshow::before, .elementor-12 .elementor-element.elementor-element-8ec54f2 > .elementor-motion-effects-container > .elementor-motion-effects-layer::before{--background-overlay:'';}
+          .elementor-12 .elementor-element.elementor-element-372aad93 .kd-heading__title .kd-heading-highlight{background-color:transparent;background-image:linear-gradient(180deg, #00000000 67%, var( --e-global-color-primary ) 0%);padding:0px 0px 0px 0px;border-radius:0px 0px 0px 0px;}
+          .elementor-12 .elementor-element.elementor-element-372aad93 .kd-heading{text-align:start;}
+          .elementor-12 .elementor-element.elementor-element-372aad93 .kd-heading__desc{max-width:420px;}
+          .elementor-12 .elementor-element.elementor-element-7f47a2d .kd-cf7 .wpcf7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]){background-color:#F9FAFC;}
+          .elementor-12 .elementor-element.elementor-element-7f47a2d .kd-cf7 .wpcf7 form textarea{background-color:#F9FAFC;}
+          .elementor-12 .elementor-element.elementor-element-7f47a2d .kd-cf7 .wpcf7 form select{background-color:#F9FAFC;}
+          .elementor-12 .elementor-element.elementor-element-7f47a2d .kd-cf7 .wpcf7 form input:not([type=submit]):not([type=checkbox]):not([type=radio]), .elementor-12 .elementor-element.elementor-element-7f47a2d .kd-cf7 .wpcf7 form textarea, .elementor-12 .elementor-element.elementor-element-7f47a2d .kd-cf7 .wpcf7 form select, .elementor-12 .elementor-element.elementor-element-7f47a2d .kd-cf7 .wpcf7 .keydesign-label label{border-block-start-width:1px;border-inline-end-width:1px;border-block-end-width:1px;border-inline-start-width:1px;}
+          .elementor-12 .elementor-element.elementor-element-7f47a2d .kd-cf7 .wpcf7 form .wpcf7-submit{flex-grow:1;font-size:1em;border-radius:32px 32px 32px 32px;}
+          body:not(.rtl) .elementor-12 .elementor-element.elementor-element-3456fb09{right:480px;}
+          body.rtl .elementor-12 .elementor-element.elementor-element-3456fb09{left:480px;}
+          .elementor-12 .elementor-element.elementor-element-3456fb09{bottom:0px;z-index:9;}
+          .elementor-12 .elementor-element.elementor-element-3456fb09 img{pointer-events:none;border-radius:0px 0px 0px 0px;}
+          body:not(.rtl) .elementor-12 .elementor-element.elementor-element-6c61f373{right:-30px;}
+          body.rtl .elementor-12 .elementor-element.elementor-element-6c61f373{left:-30px;}
+          .elementor-12 .elementor-element.elementor-element-6c61f373{top:-80px;z-index:9;}
+          .elementor-12 .elementor-element.elementor-element-6c61f373 img{pointer-events:none;border-radius:0px 0px 0px 0px;}
+          @media(max-width:1024px){.elementor-12 .elementor-element.elementor-element-6c4a499c{--padding-top:90px;--padding-bottom:90px;--padding-left:0px;--padding-right:0px;}
+          .elementor-12 .elementor-element.elementor-element-26aba302{--gap:10px 10px;--row-gap:10px;--column-gap:10px;}
+          .elementor-12 .elementor-element.elementor-element-7644b0af{--gap:30px 30px;--row-gap:30px;--column-gap:30px;}
+          .elementor-12 .elementor-element.elementor-element-339160ce{--flex-direction:column;--container-widget-width:100%;--container-widget-height:initial;--container-widget-flex-grow:0;--container-widget-align-self:initial;--flex-wrap-mobile:wrap;--gap:20px 20px;--row-gap:20px;--column-gap:20px;}
+          .elementor-12 .elementor-element.elementor-element-6ec660e4{--gap:20px 20px;--row-gap:20px;--column-gap:20px;}
+          .elementor-12 .elementor-element.elementor-element-6a025b0b{--gap:20px 20px;--row-gap:20px;--column-gap:20px;}
+          .elementor-12 .elementor-element.elementor-element-8ec54f2{--padding-top:20px;--padding-bottom:20px;--padding-left:20px;--padding-right:20px;}}
+          @media(max-width:767px){.elementor-12 .elementor-element.elementor-element-6c4a499c{--gap:30px 30px;--row-gap:30px;--column-gap:30px;--padding-top:30px;--padding-bottom:40px;--padding-left:0px;--padding-right:0px;}
+          .elementor-12 .elementor-element.elementor-element-7644b0af{--margin-top:0px;--margin-bottom:20px;--margin-left:0px;--margin-right:0px;}}
+          @media(min-width:768px){.elementor-12 .elementor-element.elementor-element-7644b0af{--width:52%;}
+          .elementor-12 .elementor-element.elementor-element-8ec54f2{--width:42%;}}
+          @media(max-width:1024px) and (min-width:768px){.elementor-12 .elementor-element.elementor-element-7644b0af{--width:50%;}
+          .elementor-12 .elementor-element.elementor-element-8ec54f2{--width:50%;}}
+          </style>
+          <div class="elementor-element elementor-element-6c4a499c e-flex e-con-boxed e-con e-parent" data-id="6c4a499c" data-element_type="container" data-e-type="container" id="home-contact" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
+          					<div class="e-con-inner">
+          		<div class="elementor-element elementor-element-26aba302 e-con-full e-flex e-con e-child" data-id="26aba302" data-element_type="container" data-e-type="container">
+          		<div class="elementor-element elementor-element-7644b0af e-con-full e-flex e-con e-child" data-id="7644b0af" data-element_type="container" data-e-type="container">
+          				<div class="elementor-element elementor-element-58ab860a animated-fast  elementor-widget elementor-widget-keydesign-heading" data-id="58ab860a" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;,&quot;_animation_delay&quot;:100}" data-widget_type="keydesign-heading.default">
+          				<div class="elementor-widget-container">
+          					<div class="kd-widget-container"><div class="kd-heading"><h2 class="kd-heading__title">We would love to hear from you</h2><div class="kd-heading__desc"><p>Ask a question, find support or offer to help.</p></div></div></div>				</div>
+          				</div>
+          		<div class="elementor-element elementor-element-339160ce e-con-full e-flex e-con e-child" data-id="339160ce" data-element_type="container" data-e-type="container">
+          		<div class="elementor-element elementor-element-6ec660e4 e-con-full animated-fast e-flex  e-con e-child" data-id="6ec660e4" data-element_type="container" data-e-type="container" data-settings="{&quot;animation&quot;:&quot;fadeIn&quot;,&quot;animation_delay&quot;:200}">
+          				<div class="elementor-element elementor-element-12a0341b elementor-widget elementor-widget-keydesign-heading" data-id="12a0341b" data-element_type="widget" data-e-type="widget" data-widget_type="keydesign-heading.default">
+          				<div class="elementor-widget-container">
+          					<div class="kd-widget-container"><div class="kd-heading"><h5 class="kd-heading__title">Phone (voice)</h5><div class="kd-heading__desc"><p><a href="tel:+27231100145">+27 (0)23 110 0145</a></p></div></div></div>				</div>
+          				</div>
+          				<div class="elementor-element elementor-element-6af4a53d elementor-widget elementor-widget-keydesign-heading" data-id="6af4a53d" data-element_type="widget" data-e-type="widget" data-widget_type="keydesign-heading.default">
+          				<div class="elementor-widget-container">
+          					<div class="kd-widget-container"><div class="kd-heading"><h5 class="kd-heading__title">Donations</h5><div class="kd-heading__desc"><p><a href="mailto:fr.nid@nid.org.za">fr.nid@nid.org.za</a></p></div></div></div>				</div>
+          				</div>
+          				<div class="elementor-element elementor-element-1edea99f elementor-widget elementor-widget-keydesign-heading" data-id="1edea99f" data-element_type="widget" data-e-type="widget" data-widget_type="keydesign-heading.default">
+          				<div class="elementor-widget-container">
+          					<div class="kd-widget-container"><div class="kd-heading"><h5 class="kd-heading__title">Email</h5><div class="kd-heading__desc"><p><a href="mailto:nid@nid.org.za">nid@nid.org.za</a></p></div></div></div>				</div>
+          				</div>
+          				</div>
+          		<div class="elementor-element elementor-element-6a025b0b e-con-full animated-fast e-flex  e-con e-child" data-id="6a025b0b" data-element_type="container" data-e-type="container" data-settings="{&quot;animation&quot;:&quot;fadeIn&quot;,&quot;animation_delay&quot;:200}">
+          				<div class="elementor-element elementor-element-42f284e5 elementor-widget elementor-widget-keydesign-heading" data-id="42f284e5" data-element_type="widget" data-e-type="widget" data-widget_type="keydesign-heading.default">
+          				<div class="elementor-widget-container">
+          					<div class="kd-widget-container"><div class="kd-heading"><h5 class="kd-heading__title">Training</h5><div class="kd-heading__desc"><p><a href="https://nidtraining.org.za/">nidtraining.org.za</a></p></div></div></div>				</div>
+          				</div>
+          				<div class="elementor-element elementor-element-7acb19ea elementor-widget elementor-widget-keydesign-heading" data-id="7acb19ea" data-element_type="widget" data-e-type="widget" data-widget_type="keydesign-heading.default">
+          				<div class="elementor-widget-container">
+          					<div class="kd-widget-container"><div class="kd-heading"><h5 class="kd-heading__title">Post</h5><div class="kd-heading__desc"><p>PO Box 941, Worcester 6849</p></div></div></div>				</div>
+          				</div>
+          				<div class="elementor-element elementor-element-3610bfd3 elementor-widget elementor-widget-keydesign-heading" data-id="3610bfd3" data-element_type="widget" data-e-type="widget" data-widget_type="keydesign-heading.default">
+          				<div class="elementor-widget-container">
+          					<div class="kd-widget-container"><div class="kd-heading"><h5 class="kd-heading__title">Visit us</h5><div class="kd-heading__desc"><p><a href="https://www.google.com/maps/search/?api=1&amp;query=30+De+la+Bat+Road+Worcester+6850">30 De la Bat Road, Worcester 6850</a></p></div></div></div>				</div>
+          				</div>
+          				</div>
+          				</div>
+          				</div>
+          		<div class="elementor-element elementor-element-8ec54f2 e-con-full animated-fast e-flex  e-con e-child" data-id="8ec54f2" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;,&quot;animation&quot;:&quot;fadeInUp&quot;,&quot;animation_delay&quot;:200}">
+          				<div class="elementor-element elementor-element-372aad93 animated-fast  elementor-widget elementor-widget-keydesign-heading" data-id="372aad93" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;,&quot;_animation_delay&quot;:300}" data-widget_type="keydesign-heading.default">
+          				<div class="elementor-widget-container">
+          					<div class="kd-widget-container"><div class="kd-heading"><h4 class="kd-heading__title">Send us a message</h4><div class="kd-heading__desc"><p>Tell us who you are and what you need.</p></div></div></div>				</div>
+          				</div>
+          				<div class="elementor-element elementor-element-7f47a2d animated-fast  elementor-widget elementor-widget-keydesign-contact-form7" data-id="7f47a2d" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_animation&quot;:&quot;fadeIn&quot;,&quot;_animation_delay&quot;:300}" data-widget_type="keydesign-contact-form7.default">
+          				<div class="elementor-widget-container">
+          					<div class="kd-widget-container"><div class="kd-cf7">
+          <a class="elementor-button" href="https://darwin.buildfivefriday.com/#wpcf7-f10448-p12-o2">Open message form</a>
+          </div></div>				</div>
+          				</div>
+          				</div>
+          				<div class="elementor-element elementor-element-3456fb09 elementor-absolute animated-fast elementor-hidden-tablet elementor-hidden-mobile  elementor-widget elementor-widget-image" data-id="3456fb09" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;,&quot;_animation&quot;:&quot;fadeIn&quot;,&quot;_animation_delay&quot;:200}" data-widget_type="image.default">
+          				<div class="elementor-widget-container">
+          															<img decoding="async" width="82" height="80" src="https://darwin.buildfivefriday.com/wp-content/uploads/2024/04/shape-1-1.svg" class="attachment-full size-full wp-image-27574" alt="">															</div>
+          				</div>
+          				<div class="elementor-element elementor-element-6c61f373 elementor-absolute animated-fast elementor-hidden-mobile  elementor-widget elementor-widget-image" data-id="6c61f373" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;absolute&quot;,&quot;_animation&quot;:&quot;zoomIn&quot;,&quot;_animation_delay&quot;:200}" data-widget_type="image.default">
+          				<div class="elementor-widget-container">
+          															<img loading="lazy" decoding="async" width="108" height="167" src="https://darwin.buildfivefriday.com/wp-content/uploads/2024/04/shape-2.svg" class="attachment-full size-full wp-image-27578" alt="">															</div>
+          				</div>
+          				</div>
+          					</div>
+          				</div>
+          NID_CONTACT
           python3 - <<'PY'
           import re
           from pathlib import Path
@@ -90,6 +227,38 @@ jobs:
           });
           </script>'''
           html = html.replace('</body>', carousel + '</body>', 1)
+          from html.parser import HTMLParser
+
+          class HomeContentEnd(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.depth = 0
+                  self.end = None
+
+              def handle_starttag(self, tag, attrs):
+                  if tag != 'div' or self.end is not None:
+                      return
+                  if self.depth:
+                      self.depth += 1
+                  elif 'elementor-12' in (dict(attrs).get('class') or '').split():
+                      self.depth = 1
+
+              def handle_endtag(self, tag):
+                  if tag == 'div' and self.depth:
+                      self.depth -= 1
+                      if self.depth == 0:
+                          self.end = self.getpos()
+
+          if 'id="home-contact"' not in html:
+              content_end = HomeContentEnd()
+              content_end.feed(html)
+              if content_end.end is None:
+                  raise SystemExit('Could not find the Home page Elementor container')
+              line, column = content_end.end
+              offset = sum(map(len, html.splitlines(keepends=True)[:line - 1])) + column
+              contact = Path('/tmp/nid-home-contact.html').read_text(encoding='utf-8')
+              html = html[:offset] + contact + html[offset:]
+
           home.write_text(html.replace('</head>', styles + '</head>', 1), encoding='utf-8')
 
           about = Path('site/about/index.html')
