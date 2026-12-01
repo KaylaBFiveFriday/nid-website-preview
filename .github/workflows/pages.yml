@@ -1,7 +1,8 @@
 name: Publish NID preview
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    paths: [.github/workflows/pages.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,11 +22,59 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release download --repo "$GITHUB_REPOSITORY" --pattern nid-website-preview.zip
-      - name: Extract and check the site
+      - name: Prepare the static preview
         run: |
           unzip -q nid-website-preview.zip -d site
-          test -f site/index.html
-          test -f site/about/index.html
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          home = Path('site/index.html')
+          html = home.read_text(encoding='utf-8')
+          for video_id, title in [('4tvtfeaxk3I', 'Developing Full Potential'),
+                                  ('oc1u8U9Haso', 'Deaf Empowerment')]:
+              placeholder = (rf'(<div[^>]*{video_id}[^>]*data-widget_type="video\.default">'
+                             r'\s*<div class="elementor-widget-container">)'
+                             r'\s*<div class="elementor-wrapper elementor-open-inline">'
+                             r'\s*<div class="elementor-video"></div>\s*</div>')
+              video = (f'<div class="nid-preview-video"><iframe title="{title}" loading="lazy" '
+                       f'src="https://www.youtube-nocookie.com/embed/{video_id}" allowfullscreen></iframe>'
+                       f'<a href="https://www.youtube.com/watch?v={video_id}">Watch {title} on YouTube</a></div>')
+              html, count = re.subn(placeholder, lambda match: match[1] + video, html, count=1)
+              if count != 1:
+                  raise SystemExit(f'Missing video placeholder for {title}')
+
+          styles = '''<style>
+          .nid-preview-video { display: grid; gap: .75rem; }
+          .nid-preview-video iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
+          .nid-preview-video a { text-decoration: underline; }
+          .elementor-element-be60b5c .inline-form p:has(#your-email-input) {
+            display: flex; justify-content: center; align-items: stretch;
+            gap: 10px; width: min(100%, 540px); margin-inline: auto;
+          }
+          .elementor-element-be60b5c .inline-form .keydesign-label { flex: 1; min-width: 0; }
+          .elementor-element-be60b5c #your-email-input { width: 100%; }
+          .elementor-element-be60b5c .inline-form p > br,
+          .elementor-element-be60b5c .inline-form p > .wpcf7-spinner { display: none; }
+          .elementor-element-be60b5c .inline-form p > [type=submit] { margin: 0; flex: 0 0 auto; }
+          @media (max-width: 575px) {
+            .elementor-element-be60b5c .inline-form p:has(#your-email-input) { flex-direction: column; }
+            .elementor-element-be60b5c .inline-form p > [type=submit] { align-self: center; }
+          }
+          </style>'''
+          home.write_text(html.replace('</head>', styles + '</head>', 1), encoding='utf-8')
+
+          about = Path('site/about/index.html')
+          html = about.read_text(encoding='utf-8')
+          html, count = re.subn(
+              r'<span class="elementor-counter-number"[^>]*data-to-value="145"[^>]*>\s*0\s*</span>',
+              '<span class="elementor-counter-number" data-duration="0" data-to-value="145" data-from-value="145">145</span>',
+              html, count=1,
+          )
+          if count != 1:
+              raise SystemExit('Missing 145-year anniversary counter')
+          about.write_text(html, encoding='utf-8')
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
