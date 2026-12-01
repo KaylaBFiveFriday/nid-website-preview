@@ -25,14 +25,29 @@ jobs:
       - name: Prepare the static preview
         run: |
           unzip -q nid-website-preview.zip -d site
+          chunks='wp-content/plugins/elementor/assets/js/chunks'
+          mkdir -p "site/$chunks"
+          for widget in background-slideshow background-video image-carousel video text-editor counter; do
+            file="site/$chunks/$widget.min.js"
+            if [ -s "$file" ]; then continue; fi
+            if curl --fail --silent --show-error --location --max-time 20 \
+              "https://darwin.buildfivefriday.com/$chunks/$widget.min.js?ver=4.3.5" -o "$file" && node --check "$file"; then
+              echo "Restored Elementor widget: $widget"
+            else
+              rm -f "$file"
+              echo "::warning::Could not restore Elementor widget: $widget"
+            fi
+          done
           python3 - <<'PY'
           import re
           from pathlib import Path
 
           home = Path('site/index.html')
           html = home.read_text(encoding='utf-8')
-          for video_id, title in [('4tvtfeaxk3I', 'Developing Full Potential'),
-                                  ('oc1u8U9Haso', 'Deaf Empowerment')]:
+          chunks = Path('site/wp-content/plugins/elementor/assets/js/chunks')
+          fallback_videos = [] if (chunks / 'video.min.js').is_file() else [('4tvtfeaxk3I', 'Developing Full Potential'),
+                                  ('oc1u8U9Haso', 'Deaf Empowerment')]
+          for video_id, title in fallback_videos:
               placeholder = (rf'(<div[^>]*{video_id}[^>]*data-widget_type="video\.default">'
                              r'\s*<div class="elementor-widget-container">)'
                              r'\s*<div class="elementor-wrapper elementor-open-inline">'
@@ -44,23 +59,19 @@ jobs:
               if count != 1:
                   raise SystemExit(f'Missing video placeholder for {title}')
 
+          newsletter = ('<p class="nid-preview-newsletter"><a class="elementor-button" '
+                        'href="https://darwin.buildfivefriday.com/#wpcf7-f17128-p12-o1">'
+                        'Subscribe on the NID staging site</a></p>')
+          html, count = re.subn(r'<form\b(?=[^>]*wpcf7-f17128-p12-o1)[^>]*>.*?</form>',
+                                lambda match: newsletter, html, count=1, flags=re.S)
+          if count != 1:
+              raise SystemExit('Missing newsletter form in the home export')
+
           styles = '''<style>
           .nid-preview-video { display: grid; gap: .75rem; }
           .nid-preview-video iframe { width: 100%; aspect-ratio: 16 / 9; height: auto; border: 0; }
           .nid-preview-video a { text-decoration: underline; }
-          .elementor-element-be60b5c .inline-form p:has(#your-email-input) {
-            display: flex; justify-content: center; align-items: stretch;
-            gap: 10px; width: min(100%, 540px); margin-inline: auto;
-          }
-          .elementor-element-be60b5c .inline-form .keydesign-label { flex: 1; min-width: 0; }
-          .elementor-element-be60b5c #your-email-input { width: 100%; }
-          .elementor-element-be60b5c .inline-form p > br,
-          .elementor-element-be60b5c .inline-form p > .wpcf7-spinner { display: none; }
-          .elementor-element-be60b5c .inline-form p > [type=submit] { margin: 0; flex: 0 0 auto; }
-          @media (max-width: 575px) {
-            .elementor-element-be60b5c .inline-form p:has(#your-email-input) { flex-direction: column; }
-            .elementor-element-be60b5c .inline-form p > [type=submit] { align-self: center; }
-          }
+          .nid-preview-newsletter { text-align: center; margin: 0; }
           </style>'''
           carousel = '''<script>
           window.addEventListener('load', function () {
