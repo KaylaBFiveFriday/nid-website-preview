@@ -288,6 +288,13 @@ jobs:
               contact = Path('/tmp/nid-home-contact.html').read_text(encoding='utf-8')
               html = html[:offset] + contact + html[offset:]
 
+          styles += '''<style>
+          /* Home Real stories video corners */
+          .elementor-12 :is(.elementor-element-9384232, .elementor-element-53b9ce4) :is(.elementor-wrapper, iframe) {
+            border-radius: 20px;
+            overflow: hidden;
+          }
+          </style>'''
           home.write_text(html.replace('</head>', styles + '</head>', 1), encoding='utf-8')
 
           about = Path('site/about/index.html')
