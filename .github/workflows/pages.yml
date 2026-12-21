@@ -308,6 +308,47 @@ jobs:
               raise SystemExit('Missing 145-year anniversary counter')
           about.write_text(html, encoding='utf-8')
           PY
+      - name: Connect Sign of the Day to WordPress
+        run: |
+          curl --fail --silent --show-error --location --retry 2 --max-time 30 'https://darwin.buildfivefriday.com/wp-json/nid/v1/sign-of-the-day' -o /tmp/nid-daily-sign.json
+          python3 - <<'PY'
+          import html, json, re
+          from pathlib import Path
+          source = 'https://darwin.buildfivefriday.com/wp-json/nid/v1/sign-of-the-day'
+          data = json.loads(Path('/tmp/nid-daily-sign.json').read_text())
+          sign = data.get('sign') or {}
+          name, video = sign.get('name'), str(sign.get('vimeoId', ''))
+          if not isinstance(name, str) or not name.strip() or not re.fullmatch(r'[1-9][0-9]{0,19}', video):
+              raise SystemExit('WordPress did not return a valid daily sign')
+          page = Path('site/sign-language-centre/index.html')
+          content = page.read_text(encoding='utf-8')
+          content, count = re.subn(r'(<section class="nid-daily-sign"[^>]*data-endpoint=")[^"]+("[^>]*>)', lambda m: m[1] + source + m[2], content, count=1)
+          if count != 1:
+              raise SystemExit('Missing daily sign card')
+          label = '<p aria-live="polite" data-sign-label data-preview-fallback>' + html.escape(name) + '</p>'
+          player = ('<div data-sign-player data-video-id="' + video + '"><iframe title="LearnSASL sign: ' + html.escape(name, quote=True) + '" '
+                    'src="https://player.vimeo.com/video/' + video + '?background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;autopause=0&amp;dnt=1" '
+                    'allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy" '
+                    'style="display:block;width:100%;height:auto;aspect-ratio:16/9;border:0"></iframe></div>')
+          if '<p aria-live="polite" data-sign-label hidden></p>' not in content or '<div data-sign-player></div>' not in content:
+              raise SystemExit('Daily sign fallback markup changed')
+          content = content.replace('<p aria-live="polite" data-sign-label hidden></p>', label, 1).replace('<div data-sign-player></div>', player, 1)
+          content = content.replace('</head>', '<style>.nid-daily-sign [data-preview-fallback]::before{content:"Last available sign" !important}</style></head>', 1)
+          content, count = re.subn(r'(nid-sign-of-the-day/daily-sign\.js)(?:\?[^"\']*)?', r'\1?ver=1.0.2-nid-preview', content, count=1)
+          if count != 1:
+              raise SystemExit('Missing daily sign script')
+          script = Path('site/wp-content/plugins/nid-sign-of-the-day/daily-sign.js')
+          js = script.read_text(encoding='utf-8')
+          guard = 'if (endpoint.origin !== window.location.origin) return;'
+          if guard not in js or 'label.hidden = false;' not in js:
+              raise SystemExit('Daily sign script changed; review required')
+          js = js.replace(guard, "if (endpoint.origin !== window.location.origin && endpoint.href !== '" + source + "') return;", 1)
+          js = js.replace('label.hidden = false;', "label.hidden = false; label.removeAttribute('data-preview-fallback');", 1)
+          page.write_text(content, encoding='utf-8')
+          script.write_text(js, encoding='utf-8')
+          print('Validated WordPress daily sign and embedded fallback:', name)
+          PY
+          node --check site/wp-content/plugins/nid-sign-of-the-day/daily-sign.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
