@@ -349,6 +349,62 @@ jobs:
           print('Validated WordPress daily sign and embedded fallback:', name)
           PY
           node --check site/wp-content/plugins/nid-sign-of-the-day/daily-sign.js
+      - name: Repair preview navigation and closed comment links
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import re
+          
+          root = Path('site')
+          prefix = '/nid-website-preview'
+          host = 'kaylabfivefriday.github.io'
+          page_files = list(root.rglob('*.html'))
+          def destination(path):
+              if not path.startswith('/'):
+                  return None
+              rel = unquote(path.lstrip('/'))
+              candidate = root / rel
+              if candidate.is_dir():
+                  candidate = candidate / 'index.html'
+              return candidate if candidate.is_file() else None
+          def missing_comment_target(href, page):
+              u = urlsplit(href)
+              if u.fragment != 'respond' or u.netloc not in ('', host):
+                  return False
+              if not u.path:
+                  target = page
+              else:
+                  path = u.path.removeprefix(prefix) if u.path.startswith(prefix + '/') else u.path
+                  target = destination(path)
+              if target is None:
+                  return False
+              content = target.read_text(encoding='utf-8')
+              return not re.search(r'\bid=["\']respond["\']', content, re.I)
+          fixed_root = fixed_comment = 0
+          for page in page_files:
+              content = page.read_text(encoding='utf-8')
+              def repair_href(match):
+                  global fixed_root
+                  href = match.group(2)
+                  if href.startswith('//') or href.startswith(prefix + '/') or href == prefix:
+                      return match.group(0)
+                  if destination(urlsplit(href).path) is None:
+                      return match.group(0)
+                  fixed_root += 1
+                  return match.group(1) + prefix + href + match.group(3)
+              updated = re.sub(r'(<a\b[^>]*?\bhref=["\'])(/[^"\']*)(["\'])', repair_href, content, flags=re.I)
+              def repair_comment(match):
+                  global fixed_comment
+                  if not missing_comment_target(match.group('url'), page):
+                      return match.group(0)
+                  fixed_comment += 1
+                  return match.group('body')
+              updated = re.sub(r'<a\b[^>]*?\bhref=(?P<q>["\'])(?P<url>[^"\']*#respond)(?P=q)[^>]*>(?P<body>.*?)</a\s*>', repair_comment, updated, flags=re.I | re.S)
+              if updated != content:
+                  page.write_text(updated, encoding='utf-8')
+          print('Repaired project-relative page links:', fixed_root, '| Removed links to disabled comment sections:', fixed_comment)
+          PY
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
